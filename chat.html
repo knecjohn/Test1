@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat - EnockChat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins',sans-serif; background:#f0f2f5; display:flex; flex-direction:column; height:100vh; }
+    header { background:#1877f2; color:#fff; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:20px; }
+    .container { display:flex; flex:1; overflow:hidden; }
+    .groups { width:250px; background:#fff; border-right:1px solid #ccc; padding:10px; overflow-y:auto; }
+    .chat-area { flex:1; display:flex; flex-direction:column; }
+    #messages { flex:1; padding:10px; overflow-y:auto; background:#e5ddd5; }
+    #messages .message { margin:5px 0; padding:8px 12px; border-radius:12px; display:flex; align-items:center; max-width:70%; }
+    .user-msg { background:#fff; align-self:flex-start; }
+    .admin-msg { background:#1877f2; color:#fff; align-self:flex-end; }
+    #inputArea { display:flex; padding:10px; background:#fff; border-top:1px solid #ccc; }
+    #msgInput { flex:1; padding:10px; border-radius:20px; border:1px solid #ccc; outline:none; }
+    #sendBtn { padding:10px 20px; border:none; border-radius:20px; background:#1877f2; color:#fff; margin-left:10px; cursor:pointer; }
+    #sendBtn:hover { background:#145dbf; }
+    select { width:100%; padding:8px; margin-bottom:10px; border-radius:12px; border:1px solid #ccc; outline:none; }
+    .blue-tick { display:inline-block; width:16px; height:16px; background:#1877f2; border-radius:50%; position:relative; margin-left:5px; }
+    .blue-tick::after { content:''; position:absolute; top:3px; left:3px; width:8px; height:8px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg); }
+    .message img { width:30px; height:30px; border-radius:50%; object-fit:cover; margin-right:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EnockChat</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="container">
+    <div class="groups">
+      <select id="groupSelect"></select>
+    </div>
+    <div class="chat-area">
+      <div id="messages"></div>
+      <div id="inputArea">
+        <input type="text" id="msgInput" placeholder="Type a message...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initChat } from './js/chat.js';
+    import { auth } from './js/firebase.js';
+    import { signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const groupSelect = document.getElementById("groupSelect");
+    const chatContainer = document.getElementById("messages");
+    const msgInput = document.getElementById("msgInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const adminInputDiv = document.getElementById("inputArea"); // only admin can send
+
+    initChat(groupSelect, chatContainer, msgInput, sendBtn, adminInputDiv);
+
+    document.getElementById("logoutBtn").addEventListener("click", async ()=>{
+      const user = auth.currentUser;
+      signOut(auth).then(()=> window.location="index.html");
+    });
+  </script>
+</body>
+</html>

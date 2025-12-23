@@ -1,0 +1,272 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body {
+  background:#f0f2f5;
+  color:#333;
+}
+
+button {
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover {
+  opacity:0.9;
+}
+
+/* =========================
+   BLUE TICK STYLE
+========================= */
+.blue-tick {
+  display:inline-block;
+  width:16px;
+  height:16px;
+  background:#1877f2;
+  border-radius:50%;
+  position:relative;
+  margin-left:5px;
+}
+.blue-tick::after {
+  content:'';
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:8px;
+  height:8px;
+  border:solid white;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+
+/* =========================
+   ONLINE DOT
+========================= */
+.online-dot {
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  margin-left:5px;
+}
+
+/* =========================
+   CARDS & CONTAINERS
+========================= */
+.card {
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom:15px;
+}
+
+.container {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+}
+
+/* =========================
+   INPUTS & BUTTONS
+========================= */
+input[type=text], input[type=email], input[type=password], input[type=number], select {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:12px;
+  border:1px solid #ccc;
+  outline:none;
+  transition:0.3s;
+}
+
+input:focus, select:focus {
+  border-color:#1877f2;
+  box-shadow:0 0 5px rgba(24,119,242,0.3);
+}
+
+button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#1877f2;
+  color:#fff;
+  font-weight:600;
+}
+
+button:hover {
+  background:#145dbf;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background:#1877f2;
+  color:#fff;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h1 {
+  font-size:20px;
+}
+
+header button {
+  padding:8px 12px;
+  border-radius:8px;
+  background:#fff;
+  color:#1877f2;
+  font-weight:600;
+}
+
+/* =========================
+   REGISTER / LOGIN
+========================= */
+body.register-body, body.login-body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background: linear-gradient(to bottom right,#1877f2,#50a7f0);
+}
+
+.card.register-card, .card.login-card {
+  width:350px;
+  text-align:center;
+  background:#fff;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card.register-card h2, .card.login-card h2 {
+  margin-bottom:20px;
+  color:#1877f2;
+}
+
+.profile-upload {
+  margin-bottom:15px;
+}
+
+.profile-upload img {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:10px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+.dashboard-cards {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+}
+
+.dashboard-cards .card {
+  flex:1;
+  min-width:250px;
+}
+
+.dashboard-cards input, .dashboard-cards button {
+  margin-top:5px;
+}
+
+/* =========================
+   CHAT PAGE
+========================= */
+.container.chat-container {
+  display:flex;
+  height:calc(100vh - 60px);
+}
+
+.groups {
+  width:250px;
+  background:#fff;
+  border-right:1px solid #ccc;
+  padding:10px;
+  overflow-y:auto;
+}
+
+.chat-area {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+#messages {
+  flex:1;
+  padding:10px;
+  overflow-y:auto;
+  background:#e5ddd5;
+}
+
+#messages .message {
+  margin:5px 0;
+  padding:8px 12px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  max-width:70%;
+}
+
+.user-msg {
+  background:#fff;
+  align-self:flex-start;
+}
+
+.admin-msg {
+  background:#1877f2;
+  color:#fff;
+  align-self:flex-end;
+}
+
+#inputArea {
+  display:flex;
+  padding:10px;
+  background:#fff;
+  border-top:1px solid #ccc;
+}
+
+#msgInput {
+  flex:1;
+  padding:10px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+#sendBtn {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#1877f2;
+  color:#fff;
+  margin-left:10px;
+}
+
+/* =========================
+   MESSAGES IMAGE
+========================= */
+.message img {
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-right:8px;
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - EnockChat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family:'Poppins',sans-serif; margin:0; background:#f0f2f5; }
+    header { background:#1877f2; color:#fff; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:20px; }
+    header button { padding:8px 12px; border:none; border-radius:8px; background:#fff; color:#1877f2; font-weight:600; cursor:pointer; }
+    .container { display:flex; padding:20px; gap:20px; flex-wrap:wrap; }
+    .card { background:#fff; padding:15px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); flex:1; min-width:250px; }
+    .card h3 { margin-top:0; color:#1877f2; }
+    input, button { padding:10px; margin:5px 0; width:100%; border-radius:10px; border:1px solid #ccc; outline:none; }
+    button { border:none; background:#1877f2; color:#fff; font-weight:600; cursor:pointer; }
+    button:hover { background:#145dbf; }
+    .online-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:5px; }
+    .blue-tick { display:inline-block; width:16px; height:16px; background:#1877f2; border-radius:50%; position:relative; margin-left:5px; }
+    .blue-tick::after { content:''; position:absolute; top:3px; left:3px; width:8px; height:8px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="userName"></h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h3>Profile Info</h3>
+      <p>Referral Code: <span id="referralCode"></span></p>
+      <p>Total Earned: Ksh <span id="totalEarned"></span></p>
+      <p>Bonus Balance: Ksh <span id="bonusBalance"></span></p>
+    </div>
+
+    <div class="card">
+      <h3>Withdraw Bonus</h3>
+      <input type="number" id="withdrawAmount" placeholder="Amount (500-5000)">
+      <input type="text" id="withdrawPhone" placeholder="Phone Number">
+      <button id="withdrawBtn">Withdraw</button>
+    </div>
+
+    <div class="card">
+      <h3>VIP Verification</h3>
+      <button id="vipBtn">Request VIP (Pay Ksh 300)</button>
+    </div>
+
+    <div class="card">
+      <h3>Online Users</h3>
+      <div id="onlineUsers"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initUserDashboard } from './js/users.js';
+
+    initUserDashboard({
+      userNameEl: document.getElementById("userName"),
+      referralCodeEl: document.getElementById("referralCode"),
+      totalEarnedEl: document.getElementById("totalEarned"),
+      bonusBalanceEl: document.getElementById("bonusBalance"),
+      withdrawAmountEl: document.getElementById("withdrawAmount"),
+      withdrawPhoneEl: document.getElementById("withdrawPhone"),
+      withdrawBtnEl: document.getElementById("withdrawBtn"),
+      vipBtnEl: document.getElementById("vipBtn"),
+      logoutBtnEl: document.getElementById("logoutBtn"),
+      onlineUsersDiv: document.getElementById("onlineUsers")
+    });
+  </script>
+</body>
+</html>
